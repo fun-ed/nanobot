@@ -34,7 +34,9 @@
   - 移植 Zulip 派工與天氣時，核對 `nanobot/channels/zulip/` 下的 `dispatch.py`、`runtime.py`、`config.py`、`kirocrew_lab.py`、`weather_mcp.py` 及 `tests/`。確認候選版讀取各派工的 `*TopicBinding`，包含 `kirocrewTopicBinding`，以及 `tools.mcpServers.weather` 指向候選版的工具。
   - 核對 `state/config.json` 的 `fallbackModels`：避免與常用主模型重複，也避免混入低上限模型（如 `gpt-6-luna`）拉低整條鏈的 compaction 門檻。
   - 切換前在候選快照執行 `mise exec -- .venv/bin/pytest -q -o addopts='' nanobot/channels/zulip/tests`，並執行 `./sync-workspace-agents.sh --check` 確認 WebUI 與 Zulip 的 `AGENTS.md`（含 RTK 指引）一致。
+  - **本機 patch 移植檢查**：確認 `nanobot/agent/tools/shell.py` 的 RTK 自動改寫（`_maybe_rewrite_with_rtk`，支援 `NANOBOT_RTK_REWRITE=0`）與 `nanobot/providers/openai_compat_provider.py` 的 `_handle_error` traceback 紀錄是否已移植或由上游涵蓋。
   - 切換後重啟 WebUI gateway（`18766/health`）與 Zulip LaunchAgent（`18767/health`），依 [Zulip 派工 SOP](2026-12-04-zulip-channel/cloud-sop.md#從-zulip-派工) 重跑已啟用後端的合成題，再依 [天氣 SOP](2026-12-04-zulip-channel/cloud-sop.md#從-zulip-查即時天氣) 核對原 Topic 的時段與來源。
+  - **文件對齊與同步至個人 repo**：每次升級驗收通過後，同步核對並更新 `README.md`、`AGENTS.md`、`docs/nanobot-spec.md` 與相關 `docs/`（對齊實際 SHA、Python 版本、`fallbackModels`、RTK/patch 與 MCP 狀態），再從乾淨暫存目錄去敏並 commit／push 至 public repo `https://github.com/fun-ed/nanobot`（`main` 分支）。
 
 ### Workspace 技能與 ACP 派送
 
@@ -46,7 +48,7 @@ ACP 使用技能目錄內的 `acpx-dispatch` launcher。文字測試用 `persona
 
 ### 模型路由與上限
 
-目前呼叫順序為 Devin SWE-2.1、GLM-5.3-Flash、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna。`standard` 模式下，串流逾時會先重試主模型最多三次，再在同一回合交給備援。90 秒是已查證版本的預設串流閒置門檻。Devin 和 GLM 使用 Chat Completions。三個 GPT preset 使用 Responses。
+預設主模型為 `devin/swe-2-1`（preset `magpie`），目前 `state/config.json` 的 `fallbackModels` 順序為 `gpt-6.2-sol`、`gpt-6.1-terra`、`magpie-glm-flash`（已移除重複主模型與低上限 `gpt-6-luna`，`gpt-6-luna` preset 仍保留可手動選用）。`standard` 模式下，串流逾時會先重試主模型最多三次，再在同一回合交給備援。90 秒是已查證版本的預設串流閒置門檻。Devin、GLM 與 DeepSeek 使用 Chat Completions；GPT preset 使用 Responses。
 
 以下是驗收時從 Magpie `/v1/models` 讀回並套用的值，單位為 tokens。後續變更時重新讀取目錄，核對模型 ID、API、圖片與工具能力。目錄值目前由操作者或維護者更新到 preset。
 
@@ -58,7 +60,7 @@ ACP 使用技能目錄內的 `acpx-dispatch` launcher。文字測試用 `persona
 | `codex/gpt-6.1-terra` | 500,000 | 128,000 |
 | `codex/gpt-6-luna` | 272,000 | 128,000 |
 
-Magpie 目錄未提供 compaction 門檻。nanobot 的 Responses 路徑用 context window 的 90% 和扣除最大輸出後的窗口取較小值，按各 preset 計算，Sol 和 Terra 為 372,000，Luna 為 144,000。備援鏈共用的上下文窗口取鏈上最小值，目前為 262,144。這些是設定及公式的核對結果，實際長對話觸發和原生 compaction 相容性仍待驗收。
+Magpie 目錄未提供 compaction 門檻。nanobot 的 Responses 路徑用 context window 的 90% 和扣除最大輸出後的窗口取較小值，按各 preset 計算，Sol 和 Terra 為 372,000，Luna 為 144,000。備援鏈共用的上下文窗口取鏈上最小值，**調整後的 `fallbackModels` 最小有效輸入上限為 372,000**（原含 `gpt-6-luna` 時僅 144,000）。這些是設定及公式的核對結果，實際長對話觸發和原生 compaction 相容性仍待持續觀察。
 
 ### Zulip Session 與回覆路由
 
@@ -72,7 +74,7 @@ Magpie 目錄未提供 compaction 門檻。nanobot 的 Responses 路徑用 conte
 
 | 驗收項目 | 檢查方式與狀態 |
 |---|---|
-| 來源更新 | 已用 `gh api` 同步至 v0.4.2 的 `main` 快照 `9b5c6ec04c7c4090b4a2387c26b387e27153d5d5`，前一版為 `5ff8b02d7fc79400c042596a3bedac2a3fadfa9d`。WebUI 建置成功，1,237 項回歸通過、1 項跳過。切換後已驗證兩個 gateway、localhost 密碼、公開 Access、Brave MCP 與 Zulip Cloud PNG 下載。 |
+| 來源更新 | 目前 `current` 為 v0.5.1 快照 `68951c79901d6a3a3f71b02d15de1b5a7e7aedb9`，已於 2026-12-25 切換至 **Python 3.13.18**（`jit: None`）並完成 WebUI（`18766`）與 Zulip（`18767`）重啟與健康檢查；`magpie-image`（3 capabilities）、`magpie-vision`（2 capabilities）與 `shell.py` RTK 自動改寫已連線／驗證。先前 v0.4.2 紀錄見歷史快照。 |
 | 模型對話與工具 | Luna、Terra、Sol 各通過兩輪對話、`read_file` 工具呼叫與 PNG 辨識。已比對 Magpie 實際回應模型及 Responses HTTP 200。 |
 | 逾時備援 | 隔離 WebUI 注入主模型串流停滯。四次嘗試失敗後，真正的 GLM 經 Magpie 接手同回合，沿用文字檔與圖片工具結果並完成回答。個別 GPT preset 作為主模型時的備援仍待實測。 |
 | 兩種登入 | 已驗證公開無 Access 時會轉向登入，既有 Access 工作階段免 WebUI 密碼即可取得 REST 200 與 WSS `ready`。localhost 的正確密碼可使用 REST 和 WS，缺密碼、錯密碼及無效 Access 憑證遭拒。HTTP 路由相關 125 項測試通過。 |
