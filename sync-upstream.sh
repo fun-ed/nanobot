@@ -90,6 +90,21 @@ for file in "${required[@]}"; do
     [[ -f $candidate/$file ]] || fail "candidate is missing required local integration file $file"
 done
 
+require_marker() {
+    grep -qF -- "$2" "$candidate/$1" || fail "$1 is missing local patch marker: $2"
+}
+require_marker nanobot/agent/tools/shell.py '_maybe_rewrite_with_rtk'
+require_marker nanobot/agent/tools/shell.py 'RTK rewritten command rejected by guard'
+require_marker nanobot/providers/openai_compat_provider.py 'in OpenAICompatProvider ('
+require_marker nanobot/channels/websocket/runtime.py 'cloudflare_access'
+
+(cd / && "$candidate/.venv/bin/python" -c '
+import pathlib, sys, nanobot
+expected = (pathlib.Path(sys.argv[1]) / "nanobot").resolve()
+actual = pathlib.Path(nanobot.__file__).resolve().parent
+assert actual == expected, f"expected nanobot from {expected}, got {actual}"
+' "$candidate") || fail "candidate .venv does not import nanobot from candidate tree"
+
 if [[ $(readlink current 2>/dev/null || true) == "upstream/$sha" ]]; then
     printf '%s\n' "$sha"
     exit 0

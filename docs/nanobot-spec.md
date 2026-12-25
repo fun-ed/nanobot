@@ -24,7 +24,7 @@
 |---|---|
 | 上游版本 | GitHub `HKUDS/nanobot` 的 `main` 和固定 SHA tarball。`sync-upstream.sh` 管理按 SHA 保存的快照及 `current` 指標。切換前要移植並驗證本機 Zulip 套件與 Access JWT 驗證。保留前一版快照和設定備份供回復。 |
 | 本機與公開登入 | 本機 WebUI 只綁 loopback。公開入口 `nanobot.example.com` 經 nanobot 專用 Tunnel，沿用 KiroCrew 的 owner-only Access 政策，應用工作階段 24 小時。Tunnel 驗證專屬應用 JWT。nanobot 端也驗證簽章、期限、簽發者與 Audience，並限制來源代理與公開 Host。本機仍由 nanobot 驗證密碼。回復時還原 gateway 和 Tunnel 的備份設定。 |
-| skills、MCP 與外掛 | 選定的 `~/.agents/skills` 或 personal skills 接到 nanobot 的 workspace。WebUI 的 MCP 包含 `agentgateway`、`calc`、`magpie-image`、`magpie-vision` 和 `brave-devtools`。Brave 使用既有 Beta 工作階段，工具限於預覽分頁、快照及截圖。Magpie 安裝 `@magpie-community/agent-nanobot`。外掛和 gateway 是否共用設定須讀回確認。 |
+| skills、MCP 與外掛 | 選定的 `~/.agents/skills` 或 personal skills 接到 nanobot 的 workspace。WebUI 的 MCP 包含 `agentgateway`、`brave-devtools`（5）、`calc`、`confirm`（1）、`magpie-image`（3）、`magpie-vision`（2）與 `serena`（24）。Brave 使用既有 Beta 工作階段，工具限於預覽分頁、快照及截圖。Magpie 安裝 `@magpie-community/agent-nanobot`。外掛和 gateway 是否共用設定須讀回確認。 |
 | Zulip | Zulip Cloud 提供 Bot、私有頻道成員、事件和訊息身分。nanobot 的原生 Zulip 套件管理驗證、事件輪詢、Session 和回覆。`local.nanobot.zulip` LaunchAgent 使用獨立 home 與 workspace，沿用已驗收的私有頻道和兩個 Topic。回復時卸載 LaunchAgent 並保留訊息和 Session。 |
 
 ### 上游快照移植檢查
@@ -33,7 +33,7 @@
 - **移植檢查與驗證**：
   - 移植 Zulip 派工與天氣時，核對 `nanobot/channels/zulip/` 下的 `dispatch.py`、`runtime.py`、`config.py`、`kirocrew_lab.py`、`weather_mcp.py` 及 `tests/`。確認候選版讀取各派工的 `*TopicBinding`，包含 `kirocrewTopicBinding`，以及 `tools.mcpServers.weather` 指向候選版的工具。
   - 核對 `state/config.json` 的 `fallbackModels`：避免與常用主模型重複，也避免混入低上限模型（如 `gpt-6-luna`）拉低整條鏈的 compaction 門檻。
-  - 切換前在候選快照執行 `mise exec -- .venv/bin/pytest -q -o addopts='' nanobot/channels/zulip/tests`，並執行 `./sync-workspace-agents.sh --check` 確認 WebUI 與 Zulip 的 `AGENTS.md`（含 RTK 指引）一致。
+  - 切換前在候選快照執行 `mise exec -- .venv/bin/pytest -q -o addopts='' nanobot/channels/zulip/tests nanobot/channels/websocket/tests/test_cloudflare_access.py`，並執行 `./sync-workspace-agents.sh --check` 確認 WebUI 與 Zulip 的 `AGENTS.md`（含 RTK 指引）一致。
   - **本機 patch 移植檢查**：確認 `nanobot/agent/tools/shell.py` 的 RTK 自動改寫（`_maybe_rewrite_with_rtk`，支援 `NANOBOT_RTK_REWRITE=0`）與 `nanobot/providers/openai_compat_provider.py` 的 `_handle_error` traceback 紀錄是否已移植或由上游涵蓋。
   - 切換後重啟 WebUI gateway（`18766/health`）與 Zulip LaunchAgent（`18767/health`），依 [Zulip 派工 SOP](2026-12-04-zulip-channel/cloud-sop.md#從-zulip-派工) 重跑已啟用後端的合成題，再依 [天氣 SOP](2026-12-04-zulip-channel/cloud-sop.md#從-zulip-查即時天氣) 核對原 Topic 的時段與來源。
   - **文件對齊與同步至個人 repo**：每次升級驗收通過後，同步核對並更新 `README.md`、`AGENTS.md`、`docs/nanobot-spec.md` 與相關 `docs/`（對齊實際 SHA、Python 版本、`fallbackModels`、RTK/patch 與 MCP 狀態），再從乾淨暫存目錄去敏並 commit／push 至 public repo `https://github.com/fun-ed/nanobot`（`main` 分支）。
@@ -60,7 +60,7 @@ ACP 使用技能目錄內的 `acpx-dispatch` launcher。文字測試用 `persona
 | `codex/gpt-6.1-terra` | 500,000 | 128,000 |
 | `codex/gpt-6-luna` | 272,000 | 128,000 |
 
-Magpie 目錄未提供 compaction 門檻。nanobot 的 Responses 路徑用 context window 的 90% 和扣除最大輸出後的窗口取較小值，按各 preset 計算，Sol 和 Terra 為 372,000，Luna 為 144,000。備援鏈共用的上下文窗口取鏈上最小值，**調整後的 `fallbackModels` 最小有效輸入上限為 372,000**（原含 `gpt-6-luna` 時僅 144,000）。這些是設定及公式的核對結果，實際長對話觸發和原生 compaction 相容性仍待持續觀察。
+Magpie 目錄未提供 compaction 門檻。nanobot 的 Responses 路徑用 context window 的 90% 和扣除最大輸出後的窗口取較小值，按各 preset 計算，Sol 和 Terra 為 372,000，Luna 為 144,000。調整後的 **`fallbackModels` 鏈本身**最小有效輸入上限為 **372,000**（原含 `gpt-6-luna` 時僅 144,000）；若計入預設主模型 `devin/swe-2-1`（`262,144 - 65,536 = 196,608`），整體上限仍受主模型本身窗口限制。這些是設定及公式的核對結果，實際長對話觸發和原生 compaction 相容性仍待持續觀察。
 
 ### Zulip Session 與回覆路由
 

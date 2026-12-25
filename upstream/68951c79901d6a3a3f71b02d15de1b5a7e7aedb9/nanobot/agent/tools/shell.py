@@ -348,6 +348,8 @@ class ExecTool(Tool):
                 capture_output=True,
                 text=True,
                 timeout=2.0,
+                env=env,
+                stdin=subprocess.DEVNULL,
                 check=False,
             )
         except Exception as exc:

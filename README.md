@@ -6,7 +6,7 @@
 
 | 項目 | WebUI (`state/`) | Zulip (`state/zulip/`) |
 |---|---|---|
-| **Runtime** | `current` → `upstream/<sha>`（**Python 3.13.18**） | 共用 `current` snapshot（**Python 3.13.18**） |
+| **Runtime** | `current` → `upstream/68951c79901d6a3a3f71b02d15de1b5a7e7aedb9`（v0.5.1，**Python 3.13.18**） | 共用 `current` snapshot（**Python 3.13.18**） |
 | **Port / 啟動** | `18765`（WebUI）/ `18766`（health），background gateway | `18767`（health），LaunchAgent `local.nanobot.zulip` |
 | **設定 / Session** | `state/config.json`、`state/sessions/` | `state/zulip/config.json`、`state/zulip/sessions/`（完全隔離） |
 | **Skills** | `state/workspace/skills/`（`installed_only=True`） | symlink 共用 `state/workspace/skills/` |
@@ -20,7 +20,7 @@
   - 候選快照 `.venv` 必須以 Python 3.13 建立，並確認 `getattr(sys, '_jit', None)` 為 `None`。
 - **模型備援鏈與 compaction 門檻**
   - 預設模型：`devin/swe-2-1`（preset `magpie`）；`fallbackModels`：`["gpt-6.2-sol", "gpt-6.1-terra", "magpie-glm-flash"]`。
-  - 移除重複主模型與低上限 `gpt-6-luna`（144k，仍保留可手動選用），將備援鏈最小有效輸入上限維持在 **372,000 tokens**。
+  - 移除重複主模型與低上限 `gpt-6-luna`（144k，仍保留可手動選用），將 **fallback 鏈**最小有效輸入上限維持在 **372,000 tokens**（含主模型 `devin/swe-2-1` 時仍受其 `262,144 - 65,536 = 196,608` 窗口限制）。
 - **RTK 自動改寫（WebUI）**
   - `current/nanobot/agent/tools/shell.py` 在安全 guard 檢查通過後呼叫 `rtk rewrite` 自動壓縮指令輸出（可用 `NANOBOT_RTK_REWRITE=0` 停用；`rtk bypass <cmd>` 保留原樣）。
   - `sync-workspace-agents.sh` 同步 WebUI 與 Zulip 的 `AGENTS.md`，維持兩端指引與隔離邊界一致。

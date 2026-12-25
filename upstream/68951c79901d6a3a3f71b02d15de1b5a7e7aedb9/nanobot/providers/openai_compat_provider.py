@@ -1458,7 +1458,7 @@ class OpenAICompatProvider(LLMProvider):
         )
         body_text = body if isinstance(body, str) else str(body) if body is not None else ""
         msg = f"Error: {body_text.strip()[:500]}" if body_text.strip() else f"Error calling LLM: {e}"
-        if not body_text.strip() and isinstance(e, (AttributeError, TypeError)):
+        if not body_text.strip() and isinstance(e, (AttributeError, TypeError, RuntimeError)):
             logger.opt(exception=e).warning(
                 "Unexpected {} in OpenAICompatProvider ({}): {}",
                 type(e).__name__,
