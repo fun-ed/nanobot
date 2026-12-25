@@ -1,0 +1,28 @@
+{
+  "setup": {
+    "officialLabel": "הגדרת בוט Zulip",
+    "fields": {
+      "site": {
+        "label": "אתר Zulip Cloud",
+        "placeholder": "https://example.zulipchat.com"
+      },
+      "botEmail": {
+        "label": "דוא״ל הבוט"
+      },
+      "apiKey": {
+        "label": "מפתח API של הבוט"
+      },
+      "streamId": {
+        "label": "מזהה הערוץ הפרטי"
+      },
+      "topicBindings": {
+        "label": "שיוך נושאים",
+        "placeholder": "{\"daily\": \"Daily\", \"lab\": \"Lab\"}"
+      },
+      "allowFrom": {
+        "label": "מזהה המפעיל",
+        "placeholder": "12345"
+      }
+    }
+  }
+}

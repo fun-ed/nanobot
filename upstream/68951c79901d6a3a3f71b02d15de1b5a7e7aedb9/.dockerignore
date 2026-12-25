@@ -1,0 +1,15 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.egg-info
+dist/
+build/
+desktop/
+nanobot/web/dist/
+.git
+.env
+.assets
+node_modules/
+bridge/dist/
+workspace/

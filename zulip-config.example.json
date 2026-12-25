@@ -1,0 +1,139 @@
+{
+  "agents": {
+    "defaults": {
+      "modelPreset": "magpie",
+      "workspace": "/Users/edward_oo/temp/nanobot/state/zulip/workspace",
+      "langfuseEnabled": false,
+      "dream": {
+        "enabled": false
+      },
+      "idleCompactAfterMinutes": 0
+    }
+  },
+  "modelPresets": {
+    "magpie": {
+      "extraHeaders": null,
+      "extraQuery": null,
+      "extraBody": null,
+      "model": "devin/swe-2-1",
+      "provider": "magpie",
+      "supportsImages": true,
+      "maxTokens": 65536,
+      "contextWindowTokens": 262144,
+      "temperature": 0.1,
+      "reasoningEffort": null,
+      "codexFastMode": null,
+      "api": null
+    }
+  },
+  "providers": {
+    "magpie": {
+      "apiKey": "<REDACTED>",
+      "apiBase": "http://127.0.0.1:3425/v1",
+      "api": {
+        "supportedApis": [
+          "chat_completions",
+          "responses"
+        ],
+        "preferredApi": "chat_completions"
+      },
+      "extraHeaders": null,
+      "extraBody": null,
+      "extraQuery": null,
+      "useProxy": false,
+      "thinkingStyle": null
+    }
+  },
+  "channels": {
+    "websocket": {
+      "enabled": false
+    },
+    "zulip": {
+      "enabled": true,
+      "site": "https://example.zulipchat.com",
+      "botEmail": "nanobot-bot@example.zulipchat.com",
+      "apiKey": "<REDACTED>",
+      "streamId": 661629,
+      "allowFrom": [
+        "1083060"
+      ],
+      "topicBindings": {
+        "test-a": "nanobot-test-a",
+        "test-b": "nanobot-test-b"
+      },
+      "devinTopicBinding": "test-b",
+      "ompTopicBinding": "test-b",
+      "codexTopicBinding": "test-b",
+      "claudeTopicBinding": "test-b",
+      "kirocrewTopicBinding": "test-b"
+    }
+  },
+  "gateway": {
+    "host": "127.0.0.1",
+    "port": 18767,
+    "heartbeat": {
+      "enabled": false
+    }
+  },
+  "tools": {
+    "restrictToWorkspace": true,
+    "exec": {
+      "enable": false
+    },
+    "file": {
+      "enable": false
+    },
+    "cliApps": {
+      "enable": false
+    },
+    "my": {
+      "enable": false
+    },
+    "web": {
+      "enable": false
+    },
+    "mcpServers": {
+      "brave-devtools": {
+        "type": "stdio",
+        "auth": null,
+        "command": "/Users/edward_oo/.local/bin/mise",
+        "args": [
+          "exec",
+          "--",
+          "npx",
+          "-y",
+          "brave-mcp@latest",
+          "--autoConnect",
+          "--channel",
+          "beta",
+          "--no-performance-crux",
+          "--redact-network-headers"
+        ],
+        "env": {},
+        "cwd": "",
+        "url": "",
+        "headers": {},
+        "useProxy": false,
+        "toolTimeout": 30,
+        "enabledTools": [
+          "list_pages",
+          "new_page",
+          "take_snapshot",
+          "take_screenshot",
+          "close_page"
+        ]
+      },
+      "weather": {
+        "type": "stdio",
+        "command": "/Users/edward_oo/temp/nanobot/current/.venv/bin/python",
+        "args": [
+          "/Users/edward_oo/temp/nanobot/current/nanobot/channels/zulip/weather_mcp.py"
+        ],
+        "enabledTools": [
+          "weather_forecast"
+        ],
+        "toolTimeout": 12
+      }
+    }
+  }
+}

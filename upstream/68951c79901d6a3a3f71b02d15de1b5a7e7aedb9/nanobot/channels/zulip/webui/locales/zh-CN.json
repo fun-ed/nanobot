@@ -1,0 +1,28 @@
+{
+  "setup": {
+    "officialLabel": "设置 Zulip 机器人",
+    "fields": {
+      "site": {
+        "label": "Zulip Cloud 站点",
+        "placeholder": "https://example.zulipchat.com"
+      },
+      "botEmail": {
+        "label": "机器人邮箱"
+      },
+      "apiKey": {
+        "label": "机器人 API 密钥"
+      },
+      "streamId": {
+        "label": "私有频道 ID"
+      },
+      "topicBindings": {
+        "label": "话题绑定",
+        "placeholder": "{\"daily\": \"Daily\", \"lab\": \"Lab\"}"
+      },
+      "allowFrom": {
+        "label": "操作者用户 ID",
+        "placeholder": "12345"
+      }
+    }
+  }
+}

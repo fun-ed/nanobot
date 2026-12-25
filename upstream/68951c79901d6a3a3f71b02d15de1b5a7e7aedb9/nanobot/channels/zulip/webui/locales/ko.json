@@ -1,0 +1,28 @@
+{
+  "setup": {
+    "officialLabel": "Zulip 봇 설정",
+    "fields": {
+      "site": {
+        "label": "Zulip Cloud 사이트",
+        "placeholder": "https://example.zulipchat.com"
+      },
+      "botEmail": {
+        "label": "봇 이메일"
+      },
+      "apiKey": {
+        "label": "봇 API 키"
+      },
+      "streamId": {
+        "label": "비공개 채널 ID"
+      },
+      "topicBindings": {
+        "label": "주제 연결",
+        "placeholder": "{\"daily\": \"Daily\", \"lab\": \"Lab\"}"
+      },
+      "allowFrom": {
+        "label": "운영자 사용자 ID",
+        "placeholder": "12345"
+      }
+    }
+  }
+}

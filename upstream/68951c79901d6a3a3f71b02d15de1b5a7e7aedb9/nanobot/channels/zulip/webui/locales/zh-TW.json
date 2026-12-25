@@ -1,0 +1,28 @@
+{
+  "setup": {
+    "officialLabel": "設定 Zulip Bot",
+    "fields": {
+      "site": {
+        "label": "Zulip Cloud 站台",
+        "placeholder": "https://example.zulipchat.com"
+      },
+      "botEmail": {
+        "label": "Bot 電子郵件"
+      },
+      "apiKey": {
+        "label": "Bot API 金鑰"
+      },
+      "streamId": {
+        "label": "私有頻道 ID"
+      },
+      "topicBindings": {
+        "label": "Topic 綁定",
+        "placeholder": "{\"daily\": \"Daily\", \"lab\": \"Lab\"}"
+      },
+      "allowFrom": {
+        "label": "操作者使用者 ID",
+        "placeholder": "12345"
+      }
+    }
+  }
+}

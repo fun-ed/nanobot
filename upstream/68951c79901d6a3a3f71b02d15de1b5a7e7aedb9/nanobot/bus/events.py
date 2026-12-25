@@ -1,0 +1,74 @@
+import asyncio
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from typing import TYPE_CHECKING, Any, Literal
+
+from nanobot.bus.delivery import DeliveryRequest
+
+if TYPE_CHECKING:
+    from nanobot.events import AgentEvent
+
+OUTBOUND_META_AGENT_UI = "_agent_ui"
+
+INBOUND_META_RUNTIME_CONTROL = "_runtime_control"
+INBOUND_META_USER_SHELL = "_user_shell"
+INBOUND_META_MODEL_OPTIONS = "_model_options"
+INBOUND_META_MODEL_CONTROL = "_model_control"
+INBOUND_META_TRIGGER_CONTROL = "_trigger_control"
+INBOUND_META_INPUT_ID = "_input_id"
+RUNTIME_CONTROL_SESSION_DISCARD = "session_discard"
+
+INBOUND_META_TURN_ID = "webui_turn_id"
+INBOUND_META_LOCAL_MEDIA = "local_media_paths"
+INBOUND_META_MESSAGE_SOURCE = "_webui_message_source"
+INBOUND_META_RESTART_CONTROL = "_webui_restart_control"
+
+
+@dataclass
+class InboundMessage:
+    channel: str
+    sender_id: str
+    chat_id: str
+    content: str
+    timestamp: datetime = field(default_factory=lambda: datetime.now(UTC).astimezone())
+    media: list[str] = field(default_factory=list)
+    metadata: dict[str, Any] = field(default_factory=dict)
+    session_key_override: str | None = None
+    require_existing_session: bool = False
+    input_role: Literal["user", "system"] | None = None
+    session_generation: str | None = None
+
+    def __post_init__(self) -> None:
+        raw = self.metadata.get("message_id")
+        if raw is not None and not isinstance(raw, str):
+            message_id = str(raw) if isinstance(raw, int) and not isinstance(raw, bool) else None
+            self.metadata = {**self.metadata, "message_id": message_id}
+
+    @property
+    def session_key(self) -> str:
+        return self.session_key_override or f"{self.channel}:{self.chat_id}"
+
+    @property
+    def is_user_input(self) -> bool:
+        if self.input_role is not None:
+            return self.input_role == "user"
+        return self.channel != "system"
+
+
+@dataclass
+class OutboundMessage:
+    channel: str
+    chat_id: str
+    content: str
+    reply_to: str | None = None
+    media: list[str] = field(default_factory=list)
+    metadata: dict[str, Any] = field(default_factory=dict)
+    buttons: list[list[str]] = field(default_factory=list)
+    event: "AgentEvent | None" = None
+    delivery: DeliveryRequest | None = None
+    delivery_id: str | None = None
+    sent: asyncio.Future[None] | None = field(default=None, repr=False, compare=False)
+
+    def confirm_sent(self) -> None:
+        if self.sent is not None and not self.sent.done():
+            self.sent.set_result(None)

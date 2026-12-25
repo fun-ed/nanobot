@@ -1,0 +1,41 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*secret*
+*credential*
+!config.example.json
+!zulip-config.example.json
+
+# Live state, configs, sessions, logs, backups
+state/
+backups/
+*.bak
+*.bak-*
+*.lock
+*.log
+*.sqlite
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Virtual environments & caches
+.venv/
+.venv.*/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# OS & editor files
+.DS_Store
+.serena/

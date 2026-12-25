@@ -1,0 +1,28 @@
+{
+  "setup": {
+    "officialLabel": "Thiết lập bot Zulip",
+    "fields": {
+      "site": {
+        "label": "Trang Zulip Cloud",
+        "placeholder": "https://example.zulipchat.com"
+      },
+      "botEmail": {
+        "label": "Email của bot"
+      },
+      "apiKey": {
+        "label": "Khóa API của bot"
+      },
+      "streamId": {
+        "label": "ID kênh riêng"
+      },
+      "topicBindings": {
+        "label": "Liên kết chủ đề",
+        "placeholder": "{\"daily\": \"Daily\", \"lab\": \"Lab\"}"
+      },
+      "allowFrom": {
+        "label": "ID người vận hành",
+        "placeholder": "12345"
+      }
+    }
+  }
+}

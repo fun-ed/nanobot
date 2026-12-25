@@ -1,0 +1,28 @@
+{
+  "setup": {
+    "officialLabel": "Zulip Bot の設定",
+    "fields": {
+      "site": {
+        "label": "Zulip Cloud サイト",
+        "placeholder": "https://example.zulipchat.com"
+      },
+      "botEmail": {
+        "label": "Bot のメールアドレス"
+      },
+      "apiKey": {
+        "label": "Bot の API キー"
+      },
+      "streamId": {
+        "label": "非公開チャンネル ID"
+      },
+      "topicBindings": {
+        "label": "トピックの割り当て",
+        "placeholder": "{\"daily\": \"Daily\", \"lab\": \"Lab\"}"
+      },
+      "allowFrom": {
+        "label": "操作者のユーザー ID",
+        "placeholder": "12345"
+      }
+    }
+  }
+}

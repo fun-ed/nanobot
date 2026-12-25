@@ -1,0 +1,28 @@
+{
+  "setup": {
+    "officialLabel": "Zulip bot setup",
+    "fields": {
+      "site": {
+        "label": "Zulip Cloud site",
+        "placeholder": "https://example.zulipchat.com"
+      },
+      "botEmail": {
+        "label": "Bot email"
+      },
+      "apiKey": {
+        "label": "Bot API key"
+      },
+      "streamId": {
+        "label": "Private stream ID"
+      },
+      "topicBindings": {
+        "label": "Topic bindings",
+        "placeholder": "{\"daily\": \"Daily\", \"lab\": \"Lab\"}"
+      },
+      "allowFrom": {
+        "label": "Operator user ID",
+        "placeholder": "12345"
+      }
+    }
+  }
+}

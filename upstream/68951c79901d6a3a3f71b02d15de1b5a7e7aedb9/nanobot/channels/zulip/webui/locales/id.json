@@ -1,0 +1,28 @@
+{
+  "setup": {
+    "officialLabel": "Penyiapan bot Zulip",
+    "fields": {
+      "site": {
+        "label": "Situs Zulip Cloud",
+        "placeholder": "https://example.zulipchat.com"
+      },
+      "botEmail": {
+        "label": "Email bot"
+      },
+      "apiKey": {
+        "label": "Kunci API bot"
+      },
+      "streamId": {
+        "label": "ID kanal privat"
+      },
+      "topicBindings": {
+        "label": "Pemetaan topik",
+        "placeholder": "{\"daily\": \"Daily\", \"lab\": \"Lab\"}"
+      },
+      "allowFrom": {
+        "label": "ID pengguna operator",
+        "placeholder": "12345"
+      }
+    }
+  }
+}

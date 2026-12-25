@@ -1,0 +1,28 @@
+{
+  "setup": {
+    "officialLabel": "Configurer un bot Zulip",
+    "fields": {
+      "site": {
+        "label": "Site Zulip Cloud",
+        "placeholder": "https://example.zulipchat.com"
+      },
+      "botEmail": {
+        "label": "Adresse du bot"
+      },
+      "apiKey": {
+        "label": "Clé API du bot"
+      },
+      "streamId": {
+        "label": "ID du canal privé"
+      },
+      "topicBindings": {
+        "label": "Associations des sujets",
+        "placeholder": "{\"daily\": \"Daily\", \"lab\": \"Lab\"}"
+      },
+      "allowFrom": {
+        "label": "ID de l’opérateur",
+        "placeholder": "12345"
+      }
+    }
+  }
+}
