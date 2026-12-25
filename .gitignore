@@ -8,17 +8,17 @@
 *.p12
 *.pfx
 *.crt
-*secret*
-*credential*
+
+# Deployment secrets & runtime state (scoped away from upstream/ source)
+/state/
+/backups/
+/*.bak
+/*.bak-*
+/*.lock
+/*secret*
+/*credential*
 !config.example.json
 !zulip-config.example.json
-
-# Live state, configs, sessions, logs, backups
-state/
-backups/
-*.bak
-*.bak-*
-*.lock
 *.log
 *.sqlite
 *.sqlite3

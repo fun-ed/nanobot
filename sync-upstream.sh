@@ -66,6 +66,8 @@ if [[ -e current || -L current ]]; then
 fi
 
 [[ -f $candidate/.venv/bin/python && -x $candidate/.venv/bin/python ]] || fail "candidate is missing an executable .venv/bin/python"
+"$candidate/.venv/bin/python" -c 'import sys; assert sys.version_info[:2] == (3, 13), f"expected Python 3.13, got {sys.version}"; assert getattr(sys, "_jit", None) is None, "Python JIT must be disabled"' \
+    || fail "candidate .venv must use Python 3.13 without JIT"
 [[ -f $candidate/.venv/bin/nanobot && -x $candidate/.venv/bin/nanobot ]] || fail "candidate is missing an executable .venv/bin/nanobot"
 [[ -s $candidate/nanobot/web/dist/index.html ]] || fail "candidate is missing built WebUI nanobot/web/dist/index.html"
 

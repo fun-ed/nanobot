@@ -102,7 +102,7 @@
           "--",
           "npx",
           "-y",
-          "brave-mcp@latest",
+          "brave-mcp@1.15.0",
           "--autoConnect",
           "--channel",
           "beta",

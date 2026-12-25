@@ -423,7 +423,24 @@ class ExecTool(Tool):
         env = self._build_env()
 
         if isinstance(command, str):
-            command = self._maybe_rewrite_with_rtk(command, env)
+            rewritten = self._maybe_rewrite_with_rtk(command, env)
+            if rewritten != command:
+                if access.restrict_to_workspace or self.deny_patterns or self.allow_patterns:
+                    rewritten_guard_error = self._guard_command(
+                        rewritten,
+                        cwd,
+                        restrict_to_workspace=access.restrict_to_workspace,
+                        workspace_root=workspace_root,
+                    )
+                    if rewritten_guard_error:
+                        logger.warning(
+                            "RTK rewritten command rejected by guard; keeping original command: {}",
+                            rewritten_guard_error,
+                        )
+                    else:
+                        command = rewritten
+                else:
+                    command = rewritten
 
         if isinstance(command, list):
             parent_path = os.environ.get("PATH", env.get("PATH", ""))
