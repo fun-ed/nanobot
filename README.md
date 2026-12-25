@@ -15,9 +15,9 @@
 
 ## 關鍵設計與目前設定
 
-- **Python 版本鎖定 3.13.18（禁止預設用 3.15）**
-  - 2026-12-25 實測 CPython 3.15.3 預設開啟 JIT／tail-call interpreter 會在 `asyncio` 串流時發生 `'Timeout' object has no attribute 'send'`、`Task got bad yield` 與 `SIGSEGV` crash（見 [2026-12-25 紀錄](docs/2026-12-25-compaction-timeout-and-rtk.md)）。
-  - 候選快照 `.venv` 必須以 Python 3.13 建立，並確認 `getattr(sys, '_jit', None)` 為 `None`。
+- **Python 版本鎖定 3.13.18（禁止預設用 3.14／3.15）**
+  - 2026-12-25 實測 `mise` 的 Python 3.15.3 與 3.14.10 皆預設開啟 `sys._jit` 並編入 `--with-tail-call-interp`，3.15.3 已在 `asyncio` 串流時觸發 `'Timeout' object has no attribute 'send'`、`Task got bad yield` 與 `SIGSEGV` crash（見 [2026-12-25 紀錄](docs/2026-12-25-compaction-timeout-and-rtk.md)）。
+  - nanobot 屬 LLM／HTTP／MCP I/O 密集服務，3.13.18 在體感速度上幾乎無差異；候選快照 `.venv` 必須以 Python 3.13 建立，並由 `sync-upstream.sh --activate` 自動檢查版本與 `nanobot` import 來源。
 - **模型備援鏈與 compaction 門檻**
   - 預設模型：`devin/swe-2-1`（preset `magpie`）；`fallbackModels`：`["gpt-6.2-sol", "gpt-6.1-terra", "magpie-glm-flash"]`。
   - 移除重複主模型與低上限 `gpt-6-luna`（144k，仍保留可手動選用），將 **fallback 鏈**最小有效輸入上限維持在 **372,000 tokens**（含主模型 `devin/swe-2-1` 時仍受其 `262,144 - 65,536 = 196,608` 窗口限制）。
