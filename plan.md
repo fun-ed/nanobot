@@ -52,7 +52,7 @@ flowchart TD
 ## Verification
 
 ### Setup
-- Use the existing nanobot deployment under `/Users/edward_oo/temp/nanobot`.
+- Use the existing nanobot deployment under `/Users/example/temp/nanobot`.
 - Run the script through `mise exec -- python3`.
 
 ### Automated checks

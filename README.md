@@ -6,11 +6,11 @@
 
 | 項目 | WebUI (`state/`) | Zulip (`state/zulip/`) |
 |---|---|---|
-| **Runtime** | `current` → `upstream/3ec4fff0c1708c7266233bc504dad4793fe6c43a`（v0.5.1，**Python 3.13.18**） | 共用 `current` snapshot（**Python 3.13.18**） |
+| **Runtime** | `current` → `upstream/4055d92a336d2cb0044447574e981f0ba585a415`（v0.5.1，**Python 3.13.18**） | 共用 `current` snapshot（**Python 3.13.18**） |
 | **Port / 啟動** | `18765`（WebUI）/ `18766`（health），background gateway | `18767`（health），LaunchAgent `local.nanobot.zulip` |
 | **設定 / Session** | `state/config.json`、`state/sessions/` | `state/zulip/config.json`、`state/zulip/sessions/`（完全隔離） |
 | **Skills** | `state/workspace/skills/`（`installed_only=True`） | symlink 共用 `state/workspace/skills/` |
-| **MCP** | `agentgateway`、`brave-devtools`（5）、`calc`、`confirm`、`magpie-image`（3）、`magpie-vision`（2）、`serena`（24） | `brave-devtools`（5）、`weather`（唯讀） |
+| **MCP** | `agentgateway`（94）、`brave-devtools`（5）、`calc`（0）、`confirm`、`magpie-image`（3）、`magpie-vision`（2）、`serena`（24） | `brave-devtools`（5）、`weather`（唯讀） |
 | **Shell / 檔案工具** | 啟用（含 **RTK 自動改寫**） | **停用**（不執行 `rtk` 或本機命令） |
 
 ## 關鍵設計與目前設定

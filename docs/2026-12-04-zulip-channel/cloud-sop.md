@@ -4,7 +4,7 @@
 
 ## 開啟瀏覽器與下載憑證
 
-1. 依[專案瀏覽器規則](../../AGENTS.md)用 `brave-devtools` MCP 開啟 Brave Beta，找到 `kube.zulipchat.com` 分頁。需要登入時，由 Bot 擁有者在 Brave 完成登入。
+1. 依[專案瀏覽器規則](../../AGENTS.md)用 `brave-devtools` MCP 開啟 Brave Beta，找到 `example.zulipchat.com` 分頁。需要登入時，由 Bot 擁有者在 Brave 完成登入。
 2. 在 Zulip 開啟 **Personal settings → Bots → Your bots**，確認 `nanobot` 是啟用中的 **Generic bot**。需要查找其他擁有者的 Bot 時用 **All bots**。已存在的 `nanobot` 沿用原帳號。如需重建，先確認原 Bot 狀態與擁有者，再經操作者核准建立專用 Generic bot。
 3. 使用 `nanobot` 那一列的下載 `zuliprc` 按鈕。若 Downloads 已有同名檔，Brave 可能存成 `zuliprc (1)`。先在本機用 INI parser 核對 `[api]` 的 `site`、`email` 和 `key` 是否符合用途，輸出只回報核對結果。將新檔存成 `~/Downloads/nanobot-zuliprc`，設成 `600`。如果目的檔已存在，先確認是哪一次下載，避免覆蓋仍在使用的憑證。
 4. 從檔案讀取 Basic Auth 資料，呼叫 `GET /api/v1/users/me`。確認 HTTP `200`、`is_bot` 為真，身分符合 nanobot。API key 留在權限受限的本機檔案與設定內。 [Zulip Bot 管理](https://zulip.com/help/manage-a-bot)
@@ -76,15 +76,15 @@ mise exec -- current/.venv/bin/python -m nanobot.channels.zulip.preflight \
 
 `channels.zulip.devinTopicBinding` 和 `channels.zulip.ompTopicBinding` 分別指定允許派工的 binding ID，目前都設定為 `test-b`。停用時移除對應欄位或填空字串，再依本節重啟並核對健康檢查及新事件佇列。
 
-實測 `ZB-DEVIN-31D4` 通過。原 Topic 收到 Devin `swe-2-1-medium` 的 `ZULIP-DEVIN-47` 及派送回執。隔離回歸涵蓋錯誤 Topic、未授權發訊者、重複事件和派送失敗回報。 [測試請求](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646936262) · [同 Topic 回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646936308)
+實測 `ZB-DEVIN-31D4` 通過。原 Topic 收到 Devin `swe-2-1-medium` 的 `ZULIP-DEVIN-47` 及派送回執。隔離回歸涵蓋錯誤 Topic、未授權發訊者、重複事件和派送失敗回報。 [測試請求](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646936262) · [同 Topic 回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646936308)
 
-實測 `ZB-OMP-7F26` 通過。原 Topic 收到 OMP 的 `ZULIP-OMP-61` 及派送回執。 [測試請求](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646937769) · [同 Topic 回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646937799)
+實測 `ZB-OMP-7F26` 通過。原 Topic 收到 OMP 的 `ZULIP-OMP-61` 及派送回執。 [測試請求](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646937769) · [同 Topic 回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646937799)
 
-同一 Topic 也開放 `/codex <純文字任務>`，沿用上述字數與單筆執行限制，固定使用 `gpt-6.2-sol`。停用鍵為 `channels.zulip.codexTopicBinding`。實測 `ZB-CODEX-592C` 收到原文 `ZULIP-CODEX-71` 與派送回執。 [同 Topic 回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646938481)
+同一 Topic 也開放 `/codex <純文字任務>`，沿用上述字數與單筆執行限制，固定使用 `gpt-6.2-sol`。停用鍵為 `channels.zulip.codexTopicBinding`。實測 `ZB-CODEX-592C` 收到原文 `ZULIP-CODEX-71` 與派送回執。 [同 Topic 回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646938481)
 
-同一 Topic 也開放 `/claude <純文字任務>`，沿用字數和單筆限制。派送使用登入 shell 預設的 Claude personal CLI、`opus`、`--restricted`、空工具清單與 `--strict-mcp-config`。子程序以本機執行身分補上 `USER`。停用鍵為 `channels.zulip.claudeTopicBinding`。實測 `ZB-CLAUDE-19F2` 收到原文 `ZULIP-CLAUDE-74` 與 Claude session ID。 [同 Topic 回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646938654)
+同一 Topic 也開放 `/claude <純文字任務>`，沿用字數和單筆限制。派送使用登入 shell 預設的 Claude personal CLI、`opus`、`--restricted`、空工具清單與 `--strict-mcp-config`。子程序以本機執行身分補上 `USER`。停用鍵為 `channels.zulip.claudeTopicBinding`。實測 `ZB-CLAUDE-19F2` 收到原文 `ZULIP-CLAUDE-74` 與 Claude session ID。 [同 Topic 回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646938654)
 
-同一 Topic 也開放 `/kirocrew <純文字任務>`，共用字數與單筆限制。它使用目前 5579 `active-release` 的 KiroCrew OMP Lab，固定 `codex/gpt-6.2-sol`，每次啟動獨立 Seatbelt Session，停用 bash、MCP 和擴充功能。原 Topic 收到 `KREW-ZULIP-45` 及 Lab session ID。停用鍵為 `channels.zulip.kirocrewTopicBinding`。 [同 Topic 回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647169135)
+同一 Topic 也開放 `/kirocrew <純文字任務>`，共用字數與單筆限制。它使用目前 5579 `active-release` 的 KiroCrew OMP Lab，固定 `codex/gpt-6.2-sol`，每次啟動獨立 Seatbelt Session，停用 bash、MCP 和擴充功能。原 Topic 收到 `KREW-ZULIP-45` 及 Lab session ID。停用鍵為 `channels.zulip.kirocrewTopicBinding`。 [同 Topic 回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647169135)
 
 隔離負向複驗要求 Lab 執行無害 shell 命令計算隨機字串的雜湊。Lab 回覆 `NO-SHELL`，未回傳雜湊。派工子程序從本機預設 OMP profile 讀取 Magpie 憑證，由 KiroCrew 的模型 relay 代送；隔離 OMP 程序只使用 relay 提供的憑證。
 
@@ -92,11 +92,11 @@ mise exec -- current/.venv/bin/python -m nanobot.channels.zulip.preflight \
 
 直接在已綁定的 Topic 詢問地點的天氣。`weather_forecast` 只把經緯度送到 Open-Meteo，依查詢地點的時區回傳當前整點及後續兩個整點的逐時預報。重載後確認日誌出現 `MCP server 'weather': connected, 1 capabilities registered`，再詢問臺北現在及接下來兩小時的氣溫與降雨機率，核對原 Topic 的來源與時段。停用時備份設定、移除 `tools.mcpServers.weather` 並依本節重載。
 
-實測回覆使用 `Asia/Taipei` 的 23:00、次日 00:00 和 01:00。跨午夜案例納入回歸測試。 [原 Topic 回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647169223)
+實測回覆使用 `Asia/Taipei` 的 23:00、次日 00:00 和 01:00。跨午夜案例納入回歸測試。 [原 Topic 回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647169223)
 
 ### 從 Zulip 驗收 Brave DevTools
 
-複驗 `WX-BRAVE-B7C` 通過開頁、快照和關頁。Brave 沿用已登入工作階段，測試分頁顯示 WebUI overview。天氣查詢同回合由 Open-Meteo 提供。 [原 Topic 回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647169420)
+複驗 `WX-BRAVE-B7C` 通過開頁、快照和關頁。Brave 沿用已登入工作階段，測試分頁顯示 WebUI overview。天氣查詢同回合由 Open-Meteo 提供。 [原 Topic 回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647169420)
 
 先前 `new_page` 和 `list_pages` 曾各觸發 30 秒逾時。這次複驗確認瀏覽器操作已恢復，逾時根因仍未確認，日後可能再發生。若再次逾時，先以 `list_pages` 檢查 Brave Beta 的偵錯連線。天氣查詢可獨立使用 `weather_forecast`。
 
@@ -104,7 +104,7 @@ mise exec -- current/.venv/bin/python -m nanobot.channels.zulip.preflight \
 2. 由允許的操作者在 `nanobot-test-b` 發送帶唯一測試碼的訊息，請 Bot 用 `new_page` 開啟 `http://localhost:18765/`，用 `take_snapshot` 讀取登入頁標題與欄位，再以 `close_page` 關閉測試分頁。在原 Topic 用純文字回覆畫面內容。
 3. 比對同一回合的三項工具紀錄及原 Topic 文字回覆。
 
-2026-12-04 測試 `ZB-8F2E` 通過。Bot 讀到 `Connect to nanobot` 和 `WebUI password`，關閉測試分頁並在原 Topic 回覆。Gateway 紀錄確認三項工具均有執行，Zulip 與 WebUI 健康檢查通過。 [驗收回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646161276)
+2026-12-04 測試 `ZB-8F2E` 通過。Bot 讀到 `Connect to nanobot` 和 `WebUI password`，關閉測試分頁並在原 Topic 回覆。Gateway 紀錄確認三項工具均有執行，Zulip 與 WebUI 健康檢查通過。 [驗收回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646161276)
 
 #### 從 Zulip 驗收 PNG 附件
 
@@ -114,7 +114,7 @@ mise exec -- current/.venv/bin/python -m nanobot.channels.zulip.preflight \
 
 每次回覆可附一張本實例產生的 PNG，上限為 8 MiB。上傳前與貼出連結前都會重新核對私有頻道成員及原訊息路由。若上傳完成後路由或成員變動，Bot 會停止貼出連結。
 
-2026-12-05 測試 `ZB-PNG-3C81` 通過。Bot 在 `nanobot-test-b` 回傳 2898 × 1908 的原始 PNG，Brave 確認 Zulip 載入 840 × 553 的預覽圖。Gateway 紀錄確認 `take_screenshot`、`message` 和 `close_page` 都有執行。部署後 Zulip 與 WebUI gateway 健康檢查均通過。Ruff 通過，Zulip 與通道註冊回歸為 41 項通過、1 項跳過。 [Zulip 附件回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646915899)
+2026-12-05 測試 `ZB-PNG-3C81` 通過。Bot 在 `nanobot-test-b` 回傳 2898 × 1908 的原始 PNG，Brave 確認 Zulip 載入 840 × 553 的預覽圖。Gateway 紀錄確認 `take_screenshot`、`message` 和 `close_page` 都有執行。部署後 Zulip 與 WebUI gateway 健康檢查均通過。Ruff 通過，Zulip 與通道註冊回歸為 41 項通過、1 項跳過。 [Zulip 附件回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646915899)
 
 #### 從 Zulip 上傳 PNG 讓 Bot 讀圖
 
@@ -123,7 +123,7 @@ mise exec -- current/.venv/bin/python -m nanobot.channels.zulip.preflight \
 
 Bot 先核對操作者、原訊息及頻道成員，從同一 Zulip 站台以短效連結下載。驗證後的影像存在實例的媒體目錄，並作為圖片輸入交給 Magpie 模型。下載或格式檢查失敗時，Bot 在原 Topic 回報。
 
-2026-12-05 測試 `ZB-IN-A741` 通過。Bot 正確辨識 3 個藍色圓形和 1 個紅色正方形。Ruff 通過，Zulip 與通道註冊回歸為 46 項通過、1 項跳過。 [Zulip 讀圖回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646918374)
+2026-12-05 測試 `ZB-IN-A741` 通過。Bot 正確辨識 3 個藍色圓形和 1 個紅色正方形。Ruff 通過，Zulip 與通道註冊回歸為 46 項通過、1 項跳過。 [Zulip 讀圖回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646918374)
 
 #### 快照 `9b5c6ec` 雙向 PNG 複驗
 
@@ -131,8 +131,8 @@ Bot 先核對操作者、原訊息及頻道成員，從同一 Zulip 站台以短
 
 | Topic | 請求 ID | 驗收結果 |
 |---|---|---|
-| `nanobot-test-a` | `646921410` | Bot 正確辨識上傳圖中的 2 個綠色三角形與 4 個紫色圓形。 [讀圖回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/646921431) |
-| `nanobot-test-b` | `646921438` | Bot 用 Brave 擷取 localhost 登入頁，透過 `message.media` 附回 PNG，Zulip 載入 840 × 553 的預覽圖。 [截圖回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646921469) |
+| `nanobot-test-a` | `646921410` | Bot 正確辨識上傳圖中的 2 個綠色三角形與 4 個紫色圓形。 [讀圖回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/646921431) |
+| `nanobot-test-b` | `646921438` | Bot 用 Brave 擷取 localhost 登入頁，透過 `message.media` 附回 PNG，Zulip 載入 840 × 553 的預覽圖。 [截圖回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646921469) |
 
 #### 快照 `9b5c6ec` 重啟後的 Session 接續
 
@@ -140,8 +140,8 @@ Bot 先核對操作者、原訊息及頻道成員，從同一 Zulip 站台以短
 
 | Topic | 重啟前請求與回覆 ID | 重啟後請求 ID | 重啟後回覆 |
 |---|---|---|---|
-| `nanobot-test-a` | `646922956`、`646922962` | `646923068` | [646923075](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/646923075) |
-| `nanobot-test-b` | `646922960`、`646922969` | `646923065` | [646923073](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646923073) |
+| `nanobot-test-a` | `646922956`、`646922962` | `646923068` | [646923075](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/646923075) |
+| `nanobot-test-b` | `646922960`、`646922969` | `646923065` | [646923073](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646923073) |
 
 #### 快照 `9b5c6ec` 輪詢中斷與佇列恢復
 
@@ -149,9 +149,9 @@ Bot 先核對操作者、原訊息及頻道成員，從同一 Zulip 站台以短
 
 | 驗收情境 | Topic | 請求 ID | 回覆與結果 |
 |---|---|---|---|
-| 輪詢重試 | `nanobot-test-a` | `646925186` | [646925201](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/646925201)，沿用原佇列回覆一次。 |
-| 重建佇列後讀圖 | `nanobot-test-a` | `646925260` | [646925287](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/646925287)，辨識 3 個橘色正方形與 1 個綠色圓形。 |
-| 重建佇列後回傳 PNG | `nanobot-test-b` | `646925267` | [646925316](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646925316)，Brave 載入 840 × 553 的圖片預覽。 |
+| 輪詢重試 | `nanobot-test-a` | `646925186` | [646925201](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/646925201)，沿用原佇列回覆一次。 |
+| 重建佇列後讀圖 | `nanobot-test-a` | `646925260` | [646925287](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/646925287)，辨識 3 個橘色正方形與 1 個綠色圓形。 |
+| 重建佇列後回傳 PNG | `nanobot-test-b` | `646925267` | [646925316](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646925316)，Brave 載入 840 × 553 的圖片預覽。 |
 
 收工後停止隔離程序、清除臨時設定，並確認常駐 Zulip 重新註冊佇列，以及 WebUI 與 Zulip gateway 健康檢查通過。本輪涵蓋單次輪詢中斷及 Cloud 佇列撤銷後的新訊息。整台 Mac 離線與失效期間的漏訊補送仍未實測。
 
@@ -161,8 +161,8 @@ Bot 先核對操作者、原訊息及頻道成員，從同一 Zulip 站台以短
 
 | 檔案大小 | 請求 ID | Cloud 驗收結果 |
 |---|---|---|
-| 8 MiB（8,388,608 bytes） | `646925995` | 模型正確辨識 3 個深藍色圓形和 1 個紅色正方形。 [讀圖回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646926010) |
-| 8 MiB 加 1 byte | `646925998` | nanobot 在收圖階段拒絕檔案，Bot 在原 Topic 提示 8 MiB 上限。 [超限回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646926007) |
+| 8 MiB（8,388,608 bytes） | `646925995` | 模型正確辨識 3 個深藍色圓形和 1 個紅色正方形。 [讀圖回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646926010) |
+| 8 MiB 加 1 byte | `646925998` | nanobot 在收圖階段拒絕檔案，Bot 在原 Topic 提示 8 MiB 上限。 [超限回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/646926007) |
 
 隔離 HTTP 測試涵蓋出站邊界與四種故障。恰好 8 MiB 會送出上傳與發訊請求，超限檔案在上傳前被拒。模擬上傳逾時或回傳 HTTP `413` 時，Bot 不會貼出附件連結。模擬上傳成功後發訊回傳 HTTP `503`，或發訊成功但確認回應遺失時，Bot 記錄結果未確認，兩種情況都沒有重送。出站故障使用模擬 HTTP 回應。
 
@@ -174,10 +174,10 @@ Bot 先核對操作者、原訊息及頻道成員，從同一 Zulip 站台以短
 
 | 驗收項目 | 結果 |
 |---|---|
-| Session 接續 | 切換前在兩個 Topic 各寫入一個合成測試碼。切換後各自取回原碼，SQLite 確認兩個 Session 的 key 與 generation 延續，revision 均增加。 [A 回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/647367917) · [B 回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647367956) |
-| 派工 | `nanobot-test-b` 的五個後端各回傳正確測試碼與派工回執。 [Devin](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368011) · [OMP](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368035) · [Codex](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368060) · [Claude personal](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368071) · [KiroCrew](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368082) |
-| 天氣 | B Topic 透過 `weather_forecast` 回報臺北時間 `23:00`、次日 `00:00` 和 `01:00`，並標明 Open-Meteo 資料來源。 [天氣回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647367956) |
-| 雙向 PNG | A Topic 正確辨識 4 個橘色正方形和 3 個藍色圓形。B Topic 收到 Brave 擷取的空白測試頁 PNG，透過同一 Brave 工作階段下載取得 HTTP `200`，PNG 簽章相符。 [讀圖回覆](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/647368254) · [截圖附件](https://kube.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368292) |
+| Session 接續 | 切換前在兩個 Topic 各寫入一個合成測試碼。切換後各自取回原碼，SQLite 確認兩個 Session 的 key 與 generation 延續，revision 均增加。 [A 回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/647367917) · [B 回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647367956) |
+| 派工 | `nanobot-test-b` 的五個後端各回傳正確測試碼與派工回執。 [Devin](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368011) · [OMP](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368035) · [Codex](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368060) · [Claude personal](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368071) · [KiroCrew](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368082) |
+| 天氣 | B Topic 透過 `weather_forecast` 回報臺北時間 `23:00`、次日 `00:00` 和 `01:00`，並標明 Open-Meteo 資料來源。 [天氣回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647367956) |
+| 雙向 PNG | A Topic 正確辨識 4 個橘色正方形和 3 個藍色圓形。B Topic 收到 Brave 擷取的空白測試頁 PNG，透過同一 Brave 工作階段下載取得 HTTP `200`，PNG 簽章相符。 [讀圖回覆](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-a/near/647368254) · [截圖附件](https://example.zulipchat.com/#narrow/channel/661629-nanobot-test/topic/nanobot-test-b/near/647368292) |
 
 Brave 的 `new_page` 再次逾時 30 秒。Bot 透過 `list_pages` 找到已建立的空白測試分頁，再完成快照、截圖、附件回傳及關頁。逾時根因仍未確認。
 

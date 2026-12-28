@@ -7,7 +7,7 @@ Candidate `impl-r1`, round 1, SHA256 `5a3dde89aa992b03ba73a97614ca32d83659bf27b9
 | 1 | Anthropic | 1 | `OK / PASS_WITH_NOTES`, `acpx-dispatch-41756-c123c80943b7`, 7 findings, 0 blocking. OMP adapter verified the model at runtime. |
 
 ```bash
-/Users/edward_oo/.agents/skills/acpx-dispatch/acpx-dispatch run --agent omp --model magpie/claude/claude-opus-5-5 --prompt-file /var/folders/6b/8wr2d49s6fz7fds0j_m__l5h0000gn/T//nanobot-zulip-implementation.DyZ3Xe/prompt.md --cwd /Users/edward_oo/temp/nanobot --profile persona-text --lifecycle fresh --timeout 115 --format json
+/Users/example/.agents/skills/acpx-dispatch/acpx-dispatch run --agent omp --model magpie/claude/claude-opus-5-5 --prompt-file /tmp/example --cwd /Users/example/temp/nanobot --profile persona-text --lifecycle fresh --timeout 115 --format json
 ```
 
 | Finding | Disposition in impl-r2 |
@@ -30,7 +30,7 @@ Candidate `impl-r2`, round 2, SHA256 `6e65107d0b658414fc0a709d2f13b8ef31fff14181
 | 2 | Anthropic | 1 | `OK / PASS_WITH_NOTES`, `acpx-dispatch-48609-f19d6229da6b`, 7 findings, 0 blocking. OMP adapter verified the model at runtime. |
 
 ```bash
-/Users/edward_oo/.agents/skills/acpx-dispatch/acpx-dispatch run --agent omp --model magpie/claude/claude-opus-5-5 --prompt-file /var/folders/6b/8wr2d49s6fz7fds0j_m__l5h0000gn/T//nanobot-zulip-implementation-r2.oQ719S/prompt.md --cwd /Users/edward_oo/temp/nanobot --profile persona-text --lifecycle fresh --timeout 115 --format json
+/Users/example/.agents/skills/acpx-dispatch/acpx-dispatch run --agent omp --model magpie/claude/claude-opus-5-5 --prompt-file /tmp/example --cwd /Users/example/temp/nanobot --profile persona-text --lifecycle fresh --timeout 115 --format json
 ```
 
 | Finding | Disposition |

@@ -2,7 +2,7 @@
   "agents": {
     "defaults": {
       "modelPreset": "magpie",
-      "workspace": "/Users/edward_oo/temp/nanobot/state/zulip/workspace",
+      "workspace": "/Users/example/temp/nanobot/state/zulip/workspace",
       "langfuseEnabled": false,
       "dream": {
         "enabled": false
@@ -96,7 +96,7 @@
       "brave-devtools": {
         "type": "stdio",
         "auth": null,
-        "command": "/Users/edward_oo/.local/bin/mise",
+        "command": "/Users/example/.local/bin/mise",
         "args": [
           "exec",
           "--",
@@ -125,9 +125,9 @@
       },
       "weather": {
         "type": "stdio",
-        "command": "/Users/edward_oo/temp/nanobot/current/.venv/bin/python",
+        "command": "/Users/example/temp/nanobot/current/.venv/bin/python",
         "args": [
-          "/Users/edward_oo/temp/nanobot/current/nanobot/channels/zulip/weather_mcp.py"
+          "/Users/example/temp/nanobot/current/nanobot/channels/zulip/weather_mcp.py"
         ],
         "enabledTools": [
           "weather_forecast"

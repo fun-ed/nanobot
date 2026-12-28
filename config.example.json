@@ -1,7 +1,7 @@
 {
   "agents": {
     "defaults": {
-      "workspace": "/Users/edward_oo/temp/nanobot/state/workspace",
+      "workspace": "/Users/example/temp/nanobot/state/workspace",
       "modelPreset": "magpie",
       "model": "devin/swe-2-1",
       "provider": "custom",
@@ -555,7 +555,7 @@
       "idleTimeout": 300,
       "idleAction": "report",
       "pathPrepend": "",
-      "pathAppend": "/Users/edward_oo/.local/bin:/Users/edward_oo/.local/share/mise/installs/node/latest/bin:/Users/edward_oo/.bun/bin:/opt/homebrew/bin:/Users/edward_oo/go/bin",
+      "pathAppend": "/Users/example/.local/bin:/Users/example/.local/share/mise/installs/node/latest/bin:/Users/example/.bun/bin:/opt/homebrew/bin:/Users/example/go/bin",
       "sandbox": "",
       "sandboxLauncher": "",
       "sandboxRoBinds": [],
@@ -662,7 +662,7 @@
       "brave-devtools": {
         "type": "stdio",
         "auth": null,
-        "command": "/Users/edward_oo/.local/bin/mise",
+        "command": "/Users/example/.local/bin/mise",
         "args": [
           "exec",
           "--",
@@ -692,7 +692,7 @@
       "serena": {
         "type": "stdio",
         "auth": null,
-        "command": "/Users/edward_oo/.local/bin/serena",
+        "command": "/Users/example/.local/bin/serena",
         "args": [
           "start-mcp-server",
           "--context=ide-assistant"

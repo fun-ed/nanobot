@@ -9,7 +9,7 @@
 | 1 | Anthropic | 1 | `OK / PASS_WITH_NOTES`。5 項發現，0 項阻擋。Session `acpx-dispatch-7144-4e7533046a5d`。OMP adapter 執行時已比對 `magpie/claude/claude-opus-5-5`。 |
 
 ```bash
-/Users/edward_oo/.agents/skills/acpx-dispatch/acpx-dispatch run --agent omp --model magpie/claude/claude-opus-5-5 --prompt-file /var/folders/6b/8wr2d49s6fz7fds0j_m__l5h0000gn/T//nanobot-judge-r1.wzMRQG/prompt.md --cwd /Users/edward_oo/temp/nanobot --profile persona-text --lifecycle fresh --timeout 90 --format json
+/Users/example/.agents/skills/acpx-dispatch/acpx-dispatch run --agent omp --model magpie/claude/claude-opus-5-5 --prompt-file /tmp/example --cwd /Users/example/temp/nanobot --profile persona-text --lifecycle fresh --timeout 90 --format json
 ```
 
 | 發現 | 處置 |
