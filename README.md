@@ -6,7 +6,7 @@
 
 | 項目 | WebUI (`state/`) | Zulip (`state/zulip/`) |
 |---|---|---|
-| **Runtime** | `current` → `upstream/4055d92a336d2cb0044447574e981f0ba585a415`（v0.5.1，**Python 3.13.18**） | 共用 `current` snapshot（**Python 3.13.18**） |
+| **Runtime** | `current` → `upstream/5fea652d5db1918bd126791610351fc296d7406a`（v0.5.1，**Python 3.13.18**） | 共用 `current` snapshot（**Python 3.13.18**） |
 | **Port / 啟動** | `18765`（WebUI）/ `18766`（health），background gateway | `18767`（health），LaunchAgent `local.nanobot.zulip` |
 | **設定 / Session** | `state/config.json`、`state/sessions/` | `state/zulip/config.json`、`state/zulip/sessions/`（完全隔離） |
 | **Skills** | `state/workspace/skills/`（`installed_only=True`） | symlink 共用 `state/workspace/skills/` |

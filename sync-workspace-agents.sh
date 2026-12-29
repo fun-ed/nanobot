@@ -85,7 +85,7 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 ### RTK（精簡指令輸出，節省 context window）
 
-- `tools.exec.pathAppend` 已包含 `/Users/edward_oo/.local/bin`（`rtk 1.4.0`）。
+- `tools.exec.pathAppend` 已包含 `~/.local/bin`（`rtk 1.4.0`）。
 - 透過 `exec` 執行常用唯讀／查詢指令時，優先使用 `rtk` 壓縮輸出（例如 `rtk ls`、`rtk find`、`rtk rg` / `rtk grep`、`rtk git`、`rtk diff`、`rtk log`、`rtk test`），降低 context 膨脹與提前觸發 compaction 的機率。
 - 若截斷結果需要重跑，依輸出提示處理；僅在結果明顯異常（預期有輸出卻為空、與 exit code 矛盾、或亂碼）時改用 `rtk bypass <cmd>`。
 - 本機 nanobot 目前沒有 `rtk` PreToolUse hook（`rtk init --agent` 尚未支援 nanobot），因此由本指引驅動模型主動呼叫 `rtk`。
@@ -151,7 +151,7 @@ cat > "$TMP_DIR/zulip-AGENTS.md" <<'EOF'
 
 ## RTK 說明
 
-- WebUI 實例已啟用 `exec`，並透過 `rtk`（`/Users/edward_oo/.local/bin/rtk`）精簡指令輸出以節省 context window。
+- WebUI 實例已啟用 `exec`，並透過 `rtk`（`~/.local/bin/rtk`）精簡指令輸出以節省 context window。
 - 本 Zulip 實例**已停用** shell／`exec`，因此不會執行 `rtk` 或任何本機命令；若任務需要執行大量指令輸出分析，請明確告知操作者改至 WebUI 或授權派工入口處理。
 EOF
 
