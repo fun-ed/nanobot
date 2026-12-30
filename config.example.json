@@ -729,9 +729,6 @@
   },
   "modelPresets": {
     "magpie": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
       "model": "devin/swe-2-1",
       "provider": "magpie",
       "supportsImages": true,
@@ -740,12 +737,14 @@
       "temperature": 0.1,
       "reasoningEffort": null,
       "codexFastMode": null,
-      "api": null
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
     },
     "magpie-glm-flash": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
       "model": "ollama-cloud/glm-5.3-flash",
       "provider": "magpie",
       "supportsImages": true,
@@ -754,12 +753,14 @@
       "temperature": 0.1,
       "reasoningEffort": null,
       "codexFastMode": null,
-      "api": null
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
     },
     "gpt-6-luna": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
       "model": "codex/gpt-6-luna",
       "provider": "magpie",
       "supportsImages": true,
@@ -776,9 +777,6 @@
       }
     },
     "gpt-6.1-terra": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
       "model": "codex/gpt-6.1-terra",
       "provider": "magpie",
       "supportsImages": true,
@@ -795,9 +793,6 @@
       }
     },
     "gpt-6.2-sol": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
       "model": "codex/gpt-6.2-sol",
       "provider": "magpie",
       "supportsImages": true,
@@ -814,10 +809,7 @@
       }
     },
     "deepseek-v4.1-flash": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
-      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1214",
       "provider": "magpie",
       "supportsImages": true,
       "maxTokens": 384000,
@@ -825,12 +817,14 @@
       "temperature": 0.1,
       "reasoningEffort": null,
       "codexFastMode": null,
-      "api": null
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
     },
     "glm-5.4": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
       "model": "ollama-cloud/glm-5.4",
       "provider": "magpie",
       "supportsImages": true,
@@ -839,26 +833,30 @@
       "temperature": 0.1,
       "reasoningEffort": null,
       "codexFastMode": null,
-      "api": null
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
     },
     "kimi-k3.1-pro": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
       "model": "ollama-cloud/kimi-k3.1-pro",
       "provider": "magpie",
       "supportsImages": true,
-      "maxTokens": 131072,
+      "maxTokens": 524288,
       "contextWindowTokens": 1048576,
       "temperature": 0.1,
       "reasoningEffort": null,
       "codexFastMode": null,
-      "api": null
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
     },
     "gpt-6.3-astra": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
       "model": "codex/gpt-6.3-astra",
       "provider": "magpie",
       "supportsImages": true,
@@ -874,38 +872,7 @@
         "preferredApi": null
       }
     },
-    "claude-sonnet-5.5": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
-      "model": "claude/claude-sonnet-5-5",
-      "provider": "magpie",
-      "supportsImages": true,
-      "maxTokens": 128000,
-      "contextWindowTokens": 1000000,
-      "temperature": 0.1,
-      "reasoningEffort": null,
-      "codexFastMode": null,
-      "api": null
-    },
-    "claude-opus-5.5": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
-      "model": "claude/claude-opus-5-5",
-      "provider": "magpie",
-      "supportsImages": true,
-      "maxTokens": 128000,
-      "contextWindowTokens": 1000000,
-      "temperature": 0.1,
-      "reasoningEffort": null,
-      "codexFastMode": null,
-      "api": null
-    },
     "deepseek-v4.1-flash-1214": {
-      "extraHeaders": null,
-      "extraQuery": null,
-      "extraBody": null,
       "model": "ollama-cloud/deepseek-v4.1-flash:1214",
       "provider": "magpie",
       "supportsImages": true,
@@ -914,7 +881,292 @@
       "temperature": 0.1,
       "reasoningEffort": null,
       "codexFastMode": null,
-      "api": null
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "minimax-m3.1-flash": {
+      "model": "ollama-cloud/minimax-m3.1-flash",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1000000,
+      "maxTokens": 524288,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "beam": {
+      "model": "ollama-cloud/beam",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 131072,
+      "supportsImages": false,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "inkling-2-small": {
+      "model": "ollama-cloud/inkling-2-small",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 262144,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "mistral-large-4": {
+      "model": "ollama-cloud/mistral-large-4",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 262144,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "ergo": {
+      "model": "ollama-cloud/ergo",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 131072,
+      "supportsImages": false,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "mimo-v2.6-pro": {
+      "model": "ollama-cloud/mimo-v2.6-pro",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 131072,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "hy4": {
+      "model": "ollama-cloud/hy4",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 983040,
+      "maxTokens": 65536,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "mimo-v2.6-flash": {
+      "model": "ollama-cloud/mimo-v2.6-flash",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 131072,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "deepseek-v4-pro-0813": {
+      "model": "ollama-cloud/deepseek-v4-pro:0813",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 65536,
+      "supportsImages": false,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "claude-opus-5.6": {
+      "model": "claude/claude-opus-5-6",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1000000,
+      "maxTokens": 128000,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "claude-sonnet-5.6": {
+      "model": "claude/claude-sonnet-5-6",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1000000,
+      "maxTokens": 128000,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "claude-fable-5.2": {
+      "model": "claude/claude-fable-5-2",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1000000,
+      "maxTokens": 128000,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "claude-haiku-5.5": {
+      "model": "claude/claude-haiku-5-5",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1000000,
+      "maxTokens": 128000,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "swe-2-flash": {
+      "model": "devin/swe-2-flash",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 262144,
+      "maxTokens": 131072,
+      "supportsImages": false,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "gemini-4-neon": {
+      "model": "agy-tui/gemini-4-neon",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 65536,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "gemini-4-carbon": {
+      "model": "agy-tui/gemini-4-carbon",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 65536,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "gemini-helium": {
+      "model": "agy-tui/gemini-helium",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 65536,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "gemini-4-hydrogen": {
+      "model": "agy-tui/gemini-4-hydrogen",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 65536,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "gemini-pro-orchestrator-neon": {
+      "model": "agy-tui/gemini-pro-orchestrator-neon",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 65536,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
+    },
+    "gemini-pro-orchestrator": {
+      "model": "agy-tui/gemini-pro-orchestrator",
+      "provider": "magpie",
+      "temperature": 0.1,
+      "contextWindowTokens": 1048576,
+      "maxTokens": 65536,
+      "supportsImages": true,
+      "api": {
+        "supportedApis": [
+          "chat_completions"
+        ],
+        "preferredApi": null
+      }
     }
   }
 }
