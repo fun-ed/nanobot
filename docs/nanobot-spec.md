@@ -74,7 +74,7 @@ Magpie 目錄未提供 compaction 門檻。nanobot 的 Responses 路徑用 conte
 
 | 驗收項目 | 檢查方式與狀態 |
 |---|---|
-| 來源更新 | 目前 `current` 為 v0.5.1 快照 `5fea652d5db1918bd126791610351fc296d7406a`，Python **3.13.18**（mise）。完整回歸 `4749 passed, 101 skipped, 6 warnings`，WebUI 與 Zulip health、localhost REST、公開 Access REST/WSS、雙 Topic、五後端派工、天氣及雙向 PNG 均通過。詳見 [本次升級紀錄](2026-12-29-upgrade.md)。 |
+| 來源更新 | 目前 `current` 為 v0.5.1 快照 `548a1524f401b5c985ba3c6068ed00005927d467`，Python **3.13.18**（mise）。完整回歸 `4750 passed, 101 skipped, 6 warnings`，WebUI 與 Zulip health、localhost REST、公開 Access REST/WSS、雙 Topic、五後端派工、天氣及雙向 PNG 均通過。詳見 [本次升級紀錄](2026-12-30-upgrade.md)。 |
 | 模型對話與工具 | Luna、Terra、Sol 各通過兩輪對話、`read_file` 工具呼叫與 PNG 辨識。已比對 Magpie 實際回應模型及 Responses HTTP 200。 |
 | 逾時備援 | 隔離 WebUI 注入主模型串流停滯。四次嘗試失敗後，真正的 GLM 經 Magpie 接手同回合，沿用文字檔與圖片工具結果並完成回答。個別 GPT preset 作為主模型時的備援仍待實測。 |
 | 兩種登入 | 已驗證公開無 Access 時會轉向登入，既有 Access 工作階段免 WebUI 密碼即可取得 REST 200 與 WSS `ready`。localhost 的正確密碼可使用 REST 和 WS，缺密碼、錯密碼及無效 Access 憑證遭拒。HTTP 路由相關 125 項測試通過。 |
