@@ -52,42 +52,42 @@ ACP 使用技能目錄內的 `acpx-dispatch` launcher。文字測試用 `persona
 
 2026-12-30 重新讀取 Magpie `/v1/models`，共 32 款模型。WebUI 啟用 29 款不同文字模型，保留舊 DeepSeek preset 名稱以延續既有 Session（指向 `:1214`），共 30 個 presets。依操作者要求，Sonnet、Opus 使用 Claude 原生 5.6，移除 AGY Claude 5.5 presets。Gemini 3.1 Flash Image 為圖片生成模型。Kimi 的目錄輸出上限等於 context window，nanobot 設為 524,288，以保留 524,288 tokens 的輸入空間。以下為實際目錄與設定值。
 
-| 模型 ID | Context window | Magpie 最大輸出 | nanobot 最大輸出 | API | 圖片輸入 |
-|---|---:|---:|---:|---|---|
-| `ollama-cloud/minimax-m3.1-flash` | 1,000,000 | 524,288 | 524,288 | Chat Completions | 是 |
-| `ollama-cloud/beam` | 1,048,576 | 131,072 | 131,072 | Chat Completions | 否 |
-| `ollama-cloud/inkling-2-small` | 1,048,576 | 262,144 | 262,144 | Chat Completions | 是 |
-| `ollama-cloud/mistral-large-4` | 1,048,576 | 262,144 | 262,144 | Chat Completions | 是 |
-| `ollama-cloud/ergo` | 1,048,576 | 131,072 | 131,072 | Chat Completions | 否 |
-| `ollama-cloud/kimi-k3.1-pro` | 1,048,576 | 1,048,576 | 524,288 | Chat Completions | 是 |
-| `ollama-cloud/mimo-v2.6-pro` | 1,048,576 | 131,072 | 131,072 | Chat Completions | 是 |
-| `ollama-cloud/deepseek-v4.1-flash:1214` | 1,048,576 | 384,000 | 384,000 | Chat Completions | 是 |
-| `ollama-cloud/hy4` | 983,040 | 65,536 | 65,536 | Chat Completions | 是 |
-| `ollama-cloud/mimo-v2.6-flash` | 1,048,576 | 131,072 | 131,072 | Chat Completions | 是 |
-| `ollama-cloud/glm-5.4` | 1,048,576 | 131,072 | 131,072 | Chat Completions | 是 |
-| `ollama-cloud/glm-5.3-flash` | 1,000,000 | 131,072 | 131,072 | Chat Completions | 是 |
-| `ollama-cloud/deepseek-v4-pro:0813` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 否 |
-| `claude/claude-opus-5-6` | 1,000,000 | 128,000 | 128,000 | Chat Completions | 是 |
-| `claude/claude-sonnet-5-6` | 1,000,000 | 128,000 | 128,000 | Chat Completions | 是 |
-| `claude/claude-fable-5-2` | 1,000,000 | 128,000 | 128,000 | Chat Completions | 是 |
-| `claude/claude-haiku-5-5` | 1,000,000 | 128,000 | 128,000 | Chat Completions | 是 |
-| `codex/gpt-6.2-sol` | 500,000 | 128,000 | 128,000 | Responses | 是 |
-| `codex/gpt-6.3-astra` | 272,000 | 128,000 | 128,000 | Responses | 是 |
-| `codex/gpt-6.1-terra` | 500,000 | 128,000 | 128,000 | Responses | 是 |
-| `codex/gpt-6-luna` | 272,000 | 128,000 | 128,000 | Responses | 是 |
-| `devin/swe-2-1` | 262,144 | 65,536 | 65,536 | Chat Completions | 是 |
-| `devin/swe-2-flash` | 262,144 | 131,072 | 131,072 | Chat Completions | 否 |
-| `agy-tui/gemini-4-neon` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 |
-| `agy-tui/gemini-4-carbon` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 |
-| `agy-tui/gemini-helium` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 |
-| `agy-tui/gemini-4-hydrogen` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 |
-| `agy-tui/gemini-pro-orchestrator-neon` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 |
-| `agy-tui/gemini-pro-orchestrator` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 |
-| `agy-tui/claude-opus-5-5` | 1,000,000 | 65,536 | 未啟用 | Chat Completions | 是 |
-| `agy-tui/claude-sonnet-5-5` | 1,000,000 | 65,536 | 未啟用 | Chat Completions | 是 |
-| `agy-tui/gemini-3.1-flash-image` | 131,072 | 32,768 | 圖片生成專用 | Chat Completions | 是 |
+| 模型 ID | Context window | Magpie 最大輸出 | nanobot 最大輸出 | API | 目錄圖片輸入 | 實測工具呼叫 | 實測圖片輸入 |
+|---|---:|---:|---:|---|---|---|---|
+| `ollama-cloud/minimax-m3.1-flash` | 1,000,000 | 524,288 | 524,288 | Chat Completions | 是 | 通過 | 通過 |
+| `ollama-cloud/beam` | 1,048,576 | 131,072 | 131,072 | Chat Completions | 否 | 通過 | 通過（OCR 複驗） |
+| `ollama-cloud/inkling-2-small` | 1,048,576 | 262,144 | 262,144 | Chat Completions | 是 | 通過 | 通過 |
+| `ollama-cloud/mistral-large-4` | 1,048,576 | 262,144 | 262,144 | Chat Completions | 是 | 通過（複驗） | 通過 |
+| `ollama-cloud/ergo` | 1,048,576 | 131,072 | 131,072 | Chat Completions | 否 | 通過 | 通過（OCR 複驗） |
+| `ollama-cloud/kimi-k3.1-pro` | 1,048,576 | 1,048,576 | 524,288 | Chat Completions | 是 | 通過 | 通過 |
+| `ollama-cloud/mimo-v2.6-pro` | 1,048,576 | 131,072 | 131,072 | Chat Completions | 是 | 通過 | 通過 |
+| `ollama-cloud/deepseek-v4.1-flash:1214` | 1,048,576 | 384,000 | 384,000 | Chat Completions | 是 | 通過 | 通過 |
+| `ollama-cloud/hy4` | 983,040 | 65,536 | 65,536 | Chat Completions | 是 | 通過 | 通過 |
+| `ollama-cloud/mimo-v2.6-flash` | 1,048,576 | 131,072 | 131,072 | Chat Completions | 是 | 通過 | 通過 |
+| `ollama-cloud/glm-5.4` | 1,048,576 | 131,072 | 131,072 | Chat Completions | 是 | 通過 | 通過 |
+| `ollama-cloud/glm-5.3-flash` | 1,000,000 | 131,072 | 131,072 | Chat Completions | 是 | 通過 | 通過 |
+| `ollama-cloud/deepseek-v4-pro:0813` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 否 | 通過 | 通過（OCR 複驗） |
+| `claude/claude-opus-5-6` | 1,000,000 | 128,000 | 128,000 | Chat Completions | 是 | 通過 | 通過 |
+| `claude/claude-sonnet-5-6` | 1,000,000 | 128,000 | 128,000 | Chat Completions | 是 | 通過 | 通過 |
+| `claude/claude-fable-5-2` | 1,000,000 | 128,000 | 128,000 | Chat Completions | 是 | 通過 | 通過 |
+| `claude/claude-haiku-5-5` | 1,000,000 | 128,000 | 128,000 | Chat Completions | 是 | 通過 | 通過 |
+| `codex/gpt-6.2-sol` | 500,000 | 128,000 | 128,000 | Responses | 是 | 通過 | 通過 |
+| `codex/gpt-6.3-astra` | 272,000 | 128,000 | 128,000 | Responses | 是 | 通過 | 通過 |
+| `codex/gpt-6.1-terra` | 500,000 | 128,000 | 128,000 | Responses | 是 | 通過 | 通過 |
+| `codex/gpt-6-luna` | 272,000 | 128,000 | 128,000 | Responses | 是 | 通過 | 通過 |
+| `devin/swe-2-1` | 262,144 | 65,536 | 65,536 | Chat Completions | 是 | 通過 | 通過 |
+| `devin/swe-2-flash` | 262,144 | 131,072 | 131,072 | Chat Completions | 否 | 通過 | 通過（OCR 複驗） |
+| `agy-tui/gemini-4-neon` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 | 通過 | 通過 |
+| `agy-tui/gemini-4-carbon` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 | 通過 | 通過 |
+| `agy-tui/gemini-helium` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 | 通過 | 通過 |
+| `agy-tui/gemini-4-hydrogen` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 | 通過 | 通過 |
+| `agy-tui/gemini-pro-orchestrator-neon` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 | 通過 | 通過 |
+| `agy-tui/gemini-pro-orchestrator` | 1,048,576 | 65,536 | 65,536 | Chat Completions | 是 | 通過 | 通過 |
+| `agy-tui/claude-opus-5-5` | 1,000,000 | 65,536 | 未啟用 | Chat Completions | 是 | 未納入 | 未納入 |
+| `agy-tui/claude-sonnet-5-5` | 1,000,000 | 65,536 | 未啟用 | Chat Completions | 是 | 未納入 | 未納入 |
+| `agy-tui/gemini-3.1-flash-image` | 131,072 | 32,768 | 圖片生成專用 | Chat Completions | 是 | 未納入 | 未納入 |
 
-全量文字驗收透過 nanobot 實際 provider 發送各 preset 專屬合成碼，隔離測試停用 fallback。30/30 正確回覆，Magpie 路由紀錄均確認最後一個實際呼叫為指定 Model ID 且 HTTP 200；WebUI `/api/settings` 讀回 30 個 presets（29 個不同 Model ID）。此輪驗收涵蓋文字回覆與指定路由，工具呼叫、圖片輸入與長 context 未逐款複測。
+全量文字驗收透過 nanobot 實際 provider 發送各 preset 專屬合成碼，隔離測試停用 fallback。30/30 正確回覆，Magpie 路由紀錄均確認最後一個實際呼叫為指定 Model ID 且 HTTP 200；WebUI `/api/settings` 讀回 30 個 presets（29 個不同 Model ID）。後續以 streaming provider 全量驗收工具與圖片。30/30 presets 工具呼叫及工具結果續接通過（Mistral Large 4 初次收到結果後重複呼叫，複驗成功）；30/30 正確辨識合成 PNG。Beam、Ergo、DeepSeek V4 Pro 0813、SWE-2 Flash 雖在目錄標示純文字，但經 Magpie 路由實測均能讀圖及辨識隨機 OCR 字碼，已將四個 preset 的 `supportsImages` 設為 `true`。WebUI 讀回 30 個圖片能力啟用的 presets。實測涵蓋 Magpie 路徑，未確認上述四款模型的原生圖片處理方式；長 context 尚未逐款複測。
 
 Magpie 目錄未提供 compaction 門檻。nanobot 的 Responses 路徑用 context window 的 90% 和扣除最大輸出後的窗口取較小值，按各 preset 計算，Sol 和 Terra 為 372,000，Luna 為 144,000。調整後的 **`fallbackModels` 鏈本身**最小有效輸入上限為 **372,000**（原含 `gpt-6-luna` 時僅 144,000）；若計入預設主模型 `devin/swe-2-1`（`262,144 - 65,536 = 196,608`），整體上限仍受主模型本身窗口限制。這些是設定及公式的核對結果，實際長對話觸發和原生 compaction 相容性仍待持續觀察。
 

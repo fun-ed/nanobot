@@ -908,7 +908,7 @@
       "temperature": 0.1,
       "contextWindowTokens": 1048576,
       "maxTokens": 131072,
-      "supportsImages": false,
+      "supportsImages": true,
       "api": {
         "supportedApis": [
           "chat_completions"
@@ -950,7 +950,7 @@
       "temperature": 0.1,
       "contextWindowTokens": 1048576,
       "maxTokens": 131072,
-      "supportsImages": false,
+      "supportsImages": true,
       "api": {
         "supportedApis": [
           "chat_completions"
@@ -1006,7 +1006,7 @@
       "temperature": 0.1,
       "contextWindowTokens": 1048576,
       "maxTokens": 65536,
-      "supportsImages": false,
+      "supportsImages": true,
       "api": {
         "supportedApis": [
           "chat_completions"
@@ -1076,7 +1076,7 @@
       "temperature": 0.1,
       "contextWindowTokens": 262144,
       "maxTokens": 131072,
-      "supportsImages": false,
+      "supportsImages": true,
       "api": {
         "supportedApis": [
           "chat_completions"
