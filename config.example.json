@@ -1139,34 +1139,6 @@
         ],
         "preferredApi": null
       }
-    },
-    "gemini-pro-orchestrator-neon": {
-      "model": "agy-tui/gemini-pro-orchestrator-neon",
-      "provider": "magpie",
-      "temperature": 0.1,
-      "contextWindowTokens": 1048576,
-      "maxTokens": 65536,
-      "supportsImages": true,
-      "api": {
-        "supportedApis": [
-          "chat_completions"
-        ],
-        "preferredApi": null
-      }
-    },
-    "gemini-pro-orchestrator": {
-      "model": "agy-tui/gemini-pro-orchestrator",
-      "provider": "magpie",
-      "temperature": 0.1,
-      "contextWindowTokens": 1048576,
-      "maxTokens": 65536,
-      "supportsImages": true,
-      "api": {
-        "supportedApis": [
-          "chat_completions"
-        ],
-        "preferredApi": null
-      }
     }
   }
 }
